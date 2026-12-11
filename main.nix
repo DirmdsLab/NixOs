@@ -58,9 +58,6 @@
     "nixpkgs=flake:nixpkgs"
   ];
 
-  # Unfree
-  nixpkgs.config.allowUnfree = true;
-
   # Version
   system.stateVersion = "25.11"; 
 

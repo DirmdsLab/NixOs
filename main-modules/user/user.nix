@@ -59,13 +59,7 @@
       icu76
 
       # Pass
-      age
-
-      # Discord
-      discord
-
-      # Chromium
-      chromium      
+      age   
 
     ];
     

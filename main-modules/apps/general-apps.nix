@@ -28,7 +28,7 @@
       # System Monitor
       btop
       radeontop
-      nvtopPackages.amd
+      nvtop
   
       # Audio
       pulseaudio
