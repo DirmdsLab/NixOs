@@ -43,6 +43,8 @@
   programs.gamemode.enable = true;
   programs.appimage.enable = true;
 
+  # Flatpak
+  services.flatpak.enable = true;
 
   # Miror
   services.sunshine = {
