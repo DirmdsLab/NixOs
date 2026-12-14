@@ -39,6 +39,7 @@
       hyprlock
       wofi
       hypridle
+      hyprpaper
 
       # quickshell
       quickshell
