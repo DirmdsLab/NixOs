@@ -26,12 +26,14 @@ CURRENT_HOSTNAME="$(hostname)"
 USERNAME_FILES=(
     "$ROOT_DIR/main-modules/user/user.nix"
     "$ROOT_DIR/main-modules/virt-manager/vm.nix"
+    "$ROOT_DIR/temp/live.nix"
 )
 
 HOSTNAME_FILES=(
     "$ROOT_DIR/flake.nix"
     "$ROOT_DIR/main.nix"
     "$ROOT_DIR/setup.sh"
+    "$ROOT_DIR/temp/live.nix"
 )
 
 # =========================

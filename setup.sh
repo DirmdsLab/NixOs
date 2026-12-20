@@ -97,6 +97,7 @@ initialize_requirements() {
     echo "├── sbctl/          [SECURE BOOT BACKUP]"
     echo "│   ├── GUID"
     echo "│   └── keys/"
+    echo "├── random.mp4      [OPTIONAL VIDEO]"
     echo "├── login.mp4       [OPTIONAL VIDEO]"
     echo "└── input.mp4       [OPTIONAL VIDEO]"
     echo ""
