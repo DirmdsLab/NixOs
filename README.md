@@ -341,3 +341,113 @@ To update flake inputs:
 ```bash
 nix flake update
 ```
+
+### Setup Repo
+
+Repository: https://github.com/DirmdsLab/Setup
+
+## Notes: Package Equivalents for Ubuntu and Arch Linux
+
+This section is a reference for reproducing the application set of this configuration on non-NixOS distributions. It is informational only and is not used by the NixOS configuration.
+
+Legend:
+
+- **System**: installed system-wide on NixOS (`environment.systemPackages`, `fonts.packages`, or a `programs.*` / `services.*` module).
+- **User**: installed only for the `tutturuu` user on NixOS (`users.users.tutturuu.packages`).
+- **AUR**: available only from the Arch User Repository (install with an AUR helper such as `yay` or `paru`).
+- **Manual**: not available in the official repositories; requires a manual build, download, or third-party repository.
+- Ubuntu package names target Ubuntu 24.04 LTS. Availability varies by release, so verify with `apt search <package>`.
+
+| No | Application (Nix) | Scope | apt (Ubuntu) | pacman (Arch) |
+| --- | --- | --- | --- | --- |
+| 1 | wget | System | `wget` | `wget` |
+| 2 | git | System | `git` | `git` |
+| 3 | file | System | `file` | `file` |
+| 4 | fastfetch | System | `fastfetch` | `fastfetch` |
+| 5 | ydotool | System | `ydotool` | `ydotool` |
+| 6 | usbutils | System | `usbutils` | `usbutils` |
+| 7 | sshfs | System | `sshfs` | `sshfs` |
+| 8 | tmux | System | `tmux` | `tmux` |
+| 9 | efibootmgr | System | `efibootmgr` | `efibootmgr` |
+| 10 | mangohud | System | `mangohud` | `mangohud` |
+| 11 | btrfs-assistant | System | `btrfs-assistant` (newer releases only, otherwise manual) | `btrfs-assistant` (AUR if not in `extra`) |
+| 12 | p7zip | System | `p7zip-full` | `p7zip` |
+| 13 | file-roller | System | `file-roller` | `file-roller` |
+| 14 | gparted | System | `gparted` | `gparted` |
+| 15 | ncdu | System | `ncdu` | `ncdu` |
+| 16 | btop | System | `btop` | `btop` |
+| 17 | radeontop | System | `radeontop` | `radeontop` |
+| 18 | nvtop | System | `nvtop` | `nvtop` |
+| 19 | pulseaudio (pactl tools) | System | `pulseaudio-utils` | `libpulse` |
+| 20 | pavucontrol | System | `pavucontrol` | `pavucontrol` |
+| 21 | kitty | System | `kitty` | `kitty` |
+| 22 | hyprlock | System | `hyprlock` (Ubuntu 25.04 or later) | `hyprlock` |
+| 23 | hypridle | System | `hypridle` (Ubuntu 25.04 or later) | `hypridle` |
+| 24 | hyprpaper | System | `hyprpaper` (Ubuntu 25.04 or later) | `hyprpaper` |
+| 25 | wofi | System | `wofi` | `wofi` |
+| 26 | quickshell | System | Manual | `quickshell` |
+| 27 | qt6.qtmultimedia | System | `qt6-multimedia-dev` | `qt6-multimedia` |
+| 28 | kdePackages.qtdeclarative | System | `qt6-declarative-dev` | `qt6-declarative` |
+| 29 | eza | System | `eza` | `eza` |
+| 30 | bat | System | `bat` | `bat` |
+| 31 | hyprpolkitagent | System | `hyprpolkitagent` (Ubuntu 25.04 or later) | `hyprpolkitagent` |
+| 32 | wl-clipboard | System | `wl-clipboard` | `wl-clipboard` |
+| 33 | cliphist | System | `cliphist` | `cliphist` |
+| 34 | mako | System | `mako-notifier` | `mako` |
+| 35 | libnotify | System | `libnotify-bin` | `libnotify` |
+| 36 | sddm-astronaut (SDDM theme) | System | Manual (clone from GitHub) | AUR: `sddm-astronaut-theme` |
+| 37 | dnsmasq | System | `dnsmasq` | `dnsmasq` |
+| 38 | sbctl | System | `sbctl` | `sbctl` |
+| 39 | nerd-fonts.jetbrains-mono | System | Manual (download from Nerd Fonts) | `ttf-jetbrains-mono-nerd` |
+| 40 | Hyprland | System | `hyprland` (Ubuntu 25.04 or later) | `hyprland` |
+| 41 | SDDM | System | `sddm` | `sddm` |
+| 42 | Firefox | System | Snap (default) or Mozilla APT repository | `firefox` |
+| 43 | Fish | System | `fish` | `fish` |
+| 44 | Thunar and plugins | System | `thunar thunar-archive-plugin thunar-volman` | `thunar thunar-archive-plugin thunar-volman` |
+| 45 | xfconf, tumbler, gvfs | System | `xfconf tumbler gvfs` | `xfconf tumbler gvfs` |
+| 46 | PipeWire | System | `pipewire pipewire-pulse pipewire-alsa wireplumber` | `pipewire pipewire-pulse pipewire-alsa wireplumber` |
+| 47 | NetworkManager | System | `network-manager` | `networkmanager` |
+| 48 | Bluetooth | System | `bluez` | `bluez bluez-utils` |
+| 49 | OpenTabletDriver | System | Manual (.deb from GitHub releases) | AUR: `opentabletdriver` |
+| 50 | GameMode | System | `gamemode` | `gamemode` |
+| 51 | AppImage support | System | `libfuse2` | `fuse2` |
+| 52 | Flatpak | System | `flatpak` | `flatpak` |
+| 53 | Sunshine | System | Manual (.deb from GitHub releases) | AUR: `sunshine` |
+| 54 | Podman | System | `podman` | `podman` |
+| 55 | OpenSSH (server) | System | `openssh-server` | `openssh` |
+| 56 | virt-manager, libvirt, QEMU, swtpm | System | `virt-manager libvirt-daemon-system qemu-system-x86 swtpm` | `virt-manager libvirt qemu-full swtpm` |
+| 57 | Polkit | System | `polkitd pkexec` | `polkit` |
+| 58 | zram swap | System | `zram-tools` | `zram-generator` |
+| 59 | Lanzaboote (Secure Boot) | System | Not available (NixOS-specific); `sbctl` with `shim` as an alternative | Not available (NixOS-specific); `sbctl` as an alternative |
+| 60 | yazi | User | Manual (snap or cargo) | `yazi` |
+| 61 | fzf | User | `fzf` | `fzf` |
+| 62 | android-tools | User | `adb fastboot` | `android-tools` |
+| 63 | scrcpy | User | `scrcpy` | `scrcpy` |
+| 64 | mpvpaper | User | Manual (build from source) | AUR: `mpvpaper` |
+| 65 | grim | User | `grim` | `grim` |
+| 66 | slurp | User | `slurp` | `slurp` |
+| 67 | mpv | User | `mpv` | `mpv` |
+| 68 | ffmpeg-full | User | `ffmpeg` | `ffmpeg` |
+| 69 | loupe | User | `loupe` | `loupe` |
+| 70 | socat | User | `socat` | `socat` |
+| 71 | jq | User | `jq` | `jq` |
+| 72 | cava | User | `cava` | `cava` |
+| 73 | peaclock | User | Manual (build from source) | AUR: `peaclock` |
+| 74 | vscodium | User | Official VSCodium APT repository | AUR: `vscodium-bin` |
+| 75 | foot | User | `foot` | `foot` |
+| 76 | starship | User | `starship` | `starship` |
+| 77 | nwg-look | User | Manual | `nwg-look` |
+| 78 | translate-shell | User | `translate-shell` | `translate-shell` |
+| 79 | obs-studio | User | `obs-studio` | `obs-studio` |
+| 80 | icu76 (osu! runtime library) | User | `libicu-dev` | `icu` |
+| 81 | age | User | `age` | `age` |
+
+### Behavioral Differences
+
+| Topic | NixOS | Ubuntu and Arch |
+| --- | --- | --- |
+| Package scope | User packages are installed only for the configured user | All packages are installed system-wide, so the System and User separation does not apply |
+| Service activation | Enabling a program or service in the configuration also activates it | Services must be enabled manually, for example `sudo systemctl enable --now libvirtd bluetooth sshd NetworkManager sddm` |
+| Hyprland packages | Provided by nixpkgs | Ubuntu provides them from 25.04 onward; Arch provides them in the official repositories |
+
+
